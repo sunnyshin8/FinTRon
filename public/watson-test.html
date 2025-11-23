@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watson Chat Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        #watson-test-root {
+            width: 100%;
+            min-height: 500px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #fafafa;
+        }
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Watson Chat Widget Test</h1>
+        <p>This is a minimal HTML test for the Watson chat widget integration.</p>
+        <p><strong>Check browser console for debugging information.</strong></p>
+        
+        <div id="watson-test-root">
+            <div class="loading">Loading Watson Chat Widget...</div>
+        </div>
+    </div>
+
+    <script>
+        console.log('Starting Watson chat test...');
+        
+        // Exact configuration from user
+        window.wxOConfiguration = {
+            orchestrationID: "20251121-1724-3821-001a-8a5063b8d4c2_20251121-1727-1734-909f-b7b61433a9dc",
+            hostURL: "https://ap-south-1.dl.watson-orchestrate.ibm.com",
+            rootElementID: "watson-test-root",
+            chatOptions: {
+                agentId: "aa164210-0d9b-467a-90eb-352476b74c0b", 
+            }
+        };
+        
+        console.log('Configuration set:', window.wxOConfiguration);
+        
+        setTimeout(function () {
+            console.log('Loading Watson script...');
+            const script = document.createElement('script');
+            script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+            
+            script.addEventListener('load', function () {
+                console.log('Watson script loaded successfully');
+                console.log('wxoLoader available:', !!window.wxoLoader);
+                
+                if (window.wxoLoader) {
+                    try {
+                        window.wxoLoader.init();
+                        console.log('Watson chat initialized successfully');
+                        
+                        // Hide loading message
+                        const loadingDiv = document.querySelector('.loading');
+                        if (loadingDiv) {
+                            loadingDiv.style.display = 'none';
+                        }
+                    } catch (error) {
+                        console.error('Error during Watson initialization:', error);
+                    }
+                } else {
+                    console.error('wxoLoader not available after script load');
+                }
+            });
+            
+            script.addEventListener('error', function(error) {
+                console.error('Failed to load Watson script:', error);
+            });
+            
+            document.head.appendChild(script);
+        }, 0);
+    </script>
+</body>
+</html>

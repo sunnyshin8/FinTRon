@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FinTRon AI Banking Assistant - Revolutionizing banking with AI-powered assistance made with IBM watsonx Orchestrate Agent">
+    <meta name="keywords" content="banking,AI,assistant,fintech,watson,financial services">
+    <meta name="author" content="FinTRon Team">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FinTRon - AI Banking Assistant">
+    <meta property="og:description" content="Revolutionizing banking with AI-powered assistance. Get instant help with your financial needs through our intelligent chat assistant.">
+    <meta property="og:url" content="https://your-domain.com">
+    <meta property="og:site_name" content="FinTRon AI Banking Assistant">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="FinTRon - AI Banking Assistant">
+    <meta property="twitter:description" content="Revolutionizing banking with AI-powered assistance. Get instant help with your financial needs through our intelligent chat assistant.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="/favicon-32x32.png">
+    
+    <!-- CSP Meta Tag (Alternative to HTTP headers) -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' 'unsafe-eval' https://ap-south-1.dl.watson-orchestrate.ibm.com https://*.watson-orchestrate.ibm.com;
+        style-src 'self' 'unsafe-inline' https://ap-south-1.dl.watson-orchestrate.ibm.com https://*.watson-orchestrate.ibm.com;
+        font-src 'self' https://ap-south-1.dl.watson-orchestrate.ibm.com https://*.watson-orchestrate.ibm.com;
+        img-src 'self' data: https: https://ap-south-1.dl.watson-orchestrate.ibm.com https://*.watson-orchestrate.ibm.com;
+        connect-src 'self' https://ap-south-1.dl.watson-orchestrate.ibm.com https://*.watson-orchestrate.ibm.com wss://ap-south-1.dl.watson-orchestrate.ibm.com wss://*.watson-orchestrate.ibm.com;
+        frame-src 'self' https://ap-south-1.dl.watson-orchestrate.ibm.com https://*.watson-orchestrate.ibm.com;
+        child-src 'self' https://ap-south-1.dl.watson-orchestrate.ibm.com https://*.watson-orchestrate.ibm.com;
+    ">
+    
+    <title>FinTRon - AI Banking Assistant</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            min-height: 600px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .chat-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .chat-header p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .watson-chat-wrapper {
+            position: relative;
+            min-height: 500px;
+            background: #f8f9fa;
+        }
+        
+        #root {
+            width: 100%;
+            height: 500px;
+            min-height: 500px;
+            background: transparent;
+        }
+        
+        .loading-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #2a5298;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error-message {
+            background: #fee;
+            border: 1px solid #fcc;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px;
+            text-align: center;
+            color: #c33;
+            display: none;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .chat-container {
+                border-radius: 15px;
+                min-height: 500px;
+            }
+            
+            #root {
+                height: 400px;
+                min-height: 400px;
+            }
+            
+            .watson-chat-wrapper {
+                min-height: 400px;
+            }
+        }
+        
+        /* Hide loading indicator when Watson chat loads */
+        .watson-loaded .loading-indicator {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>FinTRon</h1>
+            <p>AI Banking Assistant - Powered by IBM watsonx Orchestrate</p>
+        </header>
+        
+        <main class="chat-container">
+            <div class="chat-header">
+                <h2>Start Chatting with FinTRon AI</h2>
+                <p>Ask questions about banking services, account management, or get financial advice</p>
+            </div>
+            
+            <div class="watson-chat-wrapper">
+                <div class="loading-indicator" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Connecting to Watson...</p>
+                </div>
+                
+                <div class="error-message" id="errorMessage">
+                    <h3>Unable to Connect</h3>
+                    <p>Please check your internet connection and try refreshing the page.</p>
+                </div>
+                
+                <!-- Watson Chat Widget Container -->
+                <div id="root"></div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>&copy; 2025 FinTRon AI Banking Assistant. All rights reserved.</p>
+            <p>
+                <a href="mailto:shingloo93@gmail.com">Support</a> |
+                <a href="tel:+918349891955">Call: +91 8349891955</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Watson Orchestrate Integration Script -->
+    <script>
+        console.log('🚀 Initializing Watson Chat Widget...');
+        
+        // Error handling function
+        function showError(message) {
+            console.error('Watson Error:', message);
+            document.getElementById('loadingIndicator').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'block';
+            document.getElementById('errorMessage').innerHTML = '<h3>Connection Error</h3><p>' + message + '</p>';
+        }
+        
+        // Success handling function
+        function hideLoading() {
+            console.log('✅ Watson chat loaded successfully');
+            document.getElementById('loadingIndicator').style.display = 'none';
+            document.querySelector('.watson-chat-wrapper').classList.add('watson-loaded');
+        }
+        
+        // Watson Configuration
+        window.wxOConfiguration = {
+            orchestrationID: "20251121-1724-3821-001a-8a5063b8d4c2_20251121-1727-1734-909f-b7b61433a9dc",
+            hostURL: "https://ap-south-1.dl.watson-orchestrate.ibm.com",
+            rootElementID: "root",
+            chatOptions: {
+                agentId: "aa164210-0d9b-467a-90eb-352476b74c0b"
+            }
+        };
+        
+        console.log('📝 Watson Configuration:', window.wxOConfiguration);
+        
+        // Wait for DOM to be ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initWatson);
+        } else {
+            initWatson();
+        }
+        
+        function initWatson() {
+            console.log('🔄 Starting Watson initialization...');
+            
+            // Check if root element exists
+            const rootElement = document.getElementById('root');
+            if (!rootElement) {
+                showError('Chat container not found. Please refresh the page.');
+                return;
+            }
+            
+            console.log('✅ Root element found:', rootElement);
+            
+            // Set timeout to show error if loading takes too long
+            const loadingTimeout = setTimeout(() => {
+                showError('Watson is taking longer than expected to load. Please check your internet connection and try again.');
+            }, 30000); // 30 seconds timeout
+            
+            // Load Watson script
+            setTimeout(function () {
+                console.log('📥 Loading Watson script...');
+                
+                const script = document.createElement('script');
+                script.type = 'text/javascript';
+                script.async = true;
+                script.src = window.wxOConfiguration.hostURL + '/wxochat/wxoLoader.js?embed=true';
+                
+                script.addEventListener('load', function () {
+                    console.log('📦 Watson script loaded');
+                    
+                    try {
+                        if (typeof wxoLoader !== 'undefined' && wxoLoader.init) {
+                            console.log('🎯 Initializing wxoLoader...');
+                            wxoLoader.init();
+                            
+                            // Clear timeout and hide loading
+                            clearTimeout(loadingTimeout);
+                            
+                            // Give it a moment for the chat to render
+                            setTimeout(hideLoading, 2000);
+                        } else {
+                            throw new Error('wxoLoader not available after script load');
+                        }
+                    } catch (error) {
+                        clearTimeout(loadingTimeout);
+                        showError('Failed to initialize Watson chat: ' + error.message);
+                    }
+                });
+                
+                script.addEventListener('error', function (error) {
+                    console.error('💥 Script loading failed:', error);
+                    clearTimeout(loadingTimeout);
+                    showError('Failed to load Watson chat script. Please check your internet connection.');
+                });
+                
+                // Add script to head
+                if (document.head) {
+                    document.head.appendChild(script);
+                    console.log('📌 Watson script added to document head');
+                } else {
+                    showError('Unable to add Watson script to page');
+                }
+                
+            }, 100); // Small delay to ensure DOM is ready
+        }
+        
+        // Additional debugging
+        window.addEventListener('error', function(e) {
+            console.error('Global error:', e.error);
+        });
+        
+        console.log('🔧 Watson chat initialization script loaded');
+    </script>
+</body>
+</html>
